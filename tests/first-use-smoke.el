@@ -3,6 +3,15 @@
 ;; Use the same disposable configuration as bootstrap-smoke.el.
 ;;; Code:
 (load (expand-file-name "bootstrap-smoke.el" (file-name-directory load-file-name)) nil t)
+(let ((commands '("find-file" "switch-to-buffer"))
+      (metadata '(metadata (category . command))))
+  (unless (member "find-file" (completion-all-completions "" commands nil 0 metadata))
+    (error "Empty command query did not return find-file"))
+  (unless (member "switch-to-buffer" (completion-all-completions "stb" commands nil 3 metadata))
+    (error "Command initialism did not return switch-to-buffer")))
+(unless (equal (funcall orderless-component-separator "alpha\\ beta gamma")
+               '("alpha beta" "gamma"))
+  (error "Orderless split a component at an escaped space"))
 (with-temp-buffer
   (setq buffer-file-name (expand-file-name "sample.json" temporary-file-directory))
   (insert "{\"answer\": 42}\n")

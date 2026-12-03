@@ -69,7 +69,10 @@
                                         (command (styles +orderless-with-initialism))
                                         (variable (styles +orderless-with-initialism))
                                         (symbol (styles +orderless-with-initialism)))
-        orderless-component-separator #'orderless-escapable-split-on-space ;; allow escaping space with backslash!
+        ;; Older Orderless builds expose the splitter under its former name.
+        orderless-component-separator (if (fboundp 'orderless-escapable-split)
+                                         #'orderless-escapable-split
+                                       #'orderless-escapable-split-on-space)
         orderless-style-dispatchers (list #'+orderless-consult-dispatch
                                           #'orderless-affix-dispatch)))
 
