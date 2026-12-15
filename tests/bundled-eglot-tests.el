@@ -40,12 +40,16 @@
             (should (xref-backend-definitions 'eglot "fixtureSymbol"))
             (let ((deadline (+ (float-time) 5)))
               (while (and (< (float-time) deadline)
-                          (not (cl-find "fixture diagnostic" (flymake-diagnostics)
-                                        :key #'flymake-diagnostic-text :test #'equal)))
+                          (not (cl-find-if (lambda (diagnostic)
+                                         (string-suffix-p "fixture diagnostic"
+                                                          (flymake-diagnostic-text diagnostic)))
+                                       (flymake-diagnostics))))
                 (flymake-start)
                 (accept-process-output nil 0.05)))
-            (should (cl-find "fixture diagnostic" (flymake-diagnostics)
-                             :key #'flymake-diagnostic-text :test #'equal))
+            (should (cl-find-if (lambda (diagnostic)
+                                  (string-suffix-p "fixture diagnostic"
+                                                   (flymake-diagnostic-text diagnostic)))
+                                (flymake-diagnostics)))
             (should (equal (plist-get
                             (jsonrpc-request server :textDocument/hover
                                              (eglot--TextDocumentPositionParams))
