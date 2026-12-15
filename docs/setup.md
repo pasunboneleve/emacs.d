@@ -76,8 +76,22 @@ their `map` dependency out of helper loading. The bootstrap activates managed
 `map` before recipe menus or the log viewer load URL/authentication/JSON.
 Initial events and warnings are retained; only creating the log viewer is
 deferred during that prerequisite phase. Emacs can already have
-`seq` and `eldoc` loaded before user initialization; their compatibility
-upgrades remain necessary on older supported versions.
+`seq` loaded before user initialization; its compatibility upgrade remains
+necessary on older supported versions.
+
+Eglot, Project, Xref, Eldoc, Flymake and JSONRPC use the versions bundled with
+Emacs. Their newer optional supporting libraries also stay under Emacs's
+ownership. Elpaca checks consumer minimum versions before building; an
+incompatible dependency reports the requiring package and required version.
+Use a compatible release of that package or upgrade Emacs. On Emacs 29,
+Consult-Eglot uses release 0.4 to match bundled Eglot. Startup checks library
+paths to detect external copies shadowing the bundled stack. After updating
+this policy, restart Emacs so previously loaded external libraries are gone.
+
+CI checks the bundled paths and loads Consult-Eglot and Eldoc-Box during
+fresh startup. First-use checks exercise the configured language modules.
+These checks do not establish compatibility with every external language
+server version; server integration remains specific to each project.
 
 Use `M-x elpaca-update-all` for package updates. For failed packages, inspect
 `M-x elpaca-log`, fix the reported cause, and use `M-x elpaca-rebuild`. Then
