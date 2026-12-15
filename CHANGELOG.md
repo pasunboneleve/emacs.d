@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Resolve MELPA recipes through their GitHub repository without requesting
+  optional archive metadata from `melpa.org`, allowing package installation
+  where that host is blocked. Keep normal certificate verification enabled.
+
 ### Added
 
 - Load a machine policy before provisioning so managed workstations can disable
