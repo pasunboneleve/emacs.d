@@ -109,7 +109,7 @@
          (name (or package (nth (pcase manager ('apt 1) ('dnf 2) (_ 3)) entry)
                    executable)))
     (pcase manager
-      ('brew (append '("brew" "install") (ensure-list name)))
+      ('brew (append '("env" "HOMEBREW_NO_ASK=1" "brew" "install") (ensure-list name)))
       ('apt (append (unless (zerop (user-uid)) '("sudo")) '("apt-get" "install" "-y") (ensure-list name)))
       ('dnf (append (unless (zerop (user-uid)) '("sudo")) '("dnf" "install" "-y") (ensure-list name)))
       (_ (error "Install %s and a supported manager (brew, apt-get, dnf)" executable)))))

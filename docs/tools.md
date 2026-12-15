@@ -90,3 +90,10 @@ The full [CI runner](ci.md) also installs real tools in a disposable home,
 checks CLI execution, initializes Tinymist/JDTLS/OmniSharp over LSP, and renders
 a Mermaid SVG. The root-only Linux container fixture disables Chromium's
 sandbox for that one test invocation; it does not alter editor configuration.
+
+## Homebrew confirmation
+
+Native package installs started by Emacs set `HOMEBREW_NO_ASK=1`, including
+GnuPG installation. Foreground and background installs use the same command
+builder. Homebrew retains the machine's configured package repositories and
+certificate settings. Installer failures appear in the dependency log.

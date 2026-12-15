@@ -21,7 +21,7 @@
   (cl-letf (((symbol-function 'user-uid) (lambda () 1000)))
     (dolist (case '((apt "sudo" "apt-get" "install" "-y" "build-essential")
                     (dnf "sudo" "dnf" "install" "-y" "gcc")
-                    (brew "brew" "install" "llvm")))
+                    (brew "env" "HOMEBREW_NO_ASK=1" "brew" "install" "llvm")))
       (let ((manager (car case)))
         (cl-letf (((symbol-function 'be/system-manager) (lambda () manager)))
           (should (equal (be/system-install-command "cc") (cdr case))))))))
@@ -303,15 +303,43 @@
 (ert-deftest be/core-recipe-handles-renamed-upstream ()
   (should (equal (plist-get
                   (be/package-compatibility
-                   '(:package "project" :repo ("https://github.com/emacs-mirror/emacs" . "project")))
+                   '(:package "seq" :repo ("https://github.com/emacs-mirror/emacs" . "seq")))
                   :repo)
-                 "https://github.com/emacs-straight/project")))
+                 "https://github.com/emacs-straight/seq")))
 
 (ert-deftest be/ubuntu293-compatibility-exception ()
   (let ((emacs-version "29.3"))
     (should (equal (be/package-compatibility '(:package "consult-gh")) '(:tag "v2.0"))))
   (let ((emacs-version "29.4"))
     (should-not (be/package-compatibility '(:package "consult-gh")))))
+
+(ert-deftest be/bundled-eglot-rejects-external-recipes ()
+  (dolist (library be/bundled-eglot-libraries)
+    (should-error (be/package-compatibility
+                   (list :package (symbol-name library))))))
+
+(ert-deftest be/bundled-dependency-version-contract ()
+  (require 'package)
+  (let ((package--builtin-versions '((eglot 1 12) (project 0 9))))
+    (be/check-bundled-dependencies 'consumer '((eglot "1.7") (project "0.3")))
+    (should-error (be/check-bundled-dependencies 'consumer '((eglot "1.16"))))
+    (should-error (be/check-bundled-dependencies 'consumer '((refactor "0.1"))))
+    (be/check-bundled-dependencies 'consumer '((unrelated "999")))))
+
+(ert-deftest be/consult-eglot-matches-bundled-release ()
+  (let ((emacs-major-version 29))
+    (should (equal (be/package-compatibility '(:package "consult-eglot"))
+                   '(:tag "v0.4.0"))))
+  (let ((emacs-major-version 30))
+    (should-not (be/package-compatibility '(:package "consult-eglot")))))
+
+(ert-deftest be/bundled-eglot-libraries-load ()
+  (be/assert-bundled-eglot)
+  (should (fboundp 'eglot-ensure))
+  (should (fboundp 'eglot-completion-at-point))
+  (should (fboundp 'project-current))
+  (should (fboundp 'xref-find-definitions))
+  (should (fboundp 'flymake-diagnostics)))
 
 (provide 'portability-tests)
 ;;; portability-tests.el ends here

@@ -13,7 +13,7 @@ export NATIVE_DISABLED=1
 trap 'gpgconf --kill all' EXIT
 
 # Copy only tracked sources: local bytecode and package caches must not mask failures.
-git -c safe.directory="$source_directory" ls-files -z -- '*.el' '*.gpg' | while IFS= read -r -d '' path; do
+git -c safe.directory="$source_directory" ls-files -z -- '*.el' '*.gpg' '*.py' '*.sh' | while IFS= read -r -d '' path; do
   mkdir -p "$EMACS_TEST_DIRECTORY/$(dirname "$path")"
   cp "$source_directory/$path" "$EMACS_TEST_DIRECTORY/$path"
 done
@@ -22,6 +22,7 @@ emacs --version | head -n 1
 emacs -Q --batch -l tests/check-lisp.el 2>&1 | tee "$test_root/logs/syntax.log"
 emacs -Q --batch -l tests/startup-default-tests.el -f ert-run-tests-batch-and-exit 2>&1 | tee "$test_root/logs/startup-defaults.log"
 emacs -Q --batch -l tests/portability-tests.el -f ert-run-tests-batch-and-exit 2>&1 | tee "$test_root/logs/portability.log"
+emacs -Q --batch -l tests/bundled-eglot-tests.el -f ert-run-tests-batch-and-exit 2>&1 | tee "$test_root/logs/bundled-eglot.log"
 emacs -Q --batch -l tests/tool-installation-tests.el -f ert-run-tests-batch-and-exit 2>&1 | tee "$test_root/logs/tool-installation.log"
 emacs -Q --batch -l tests/machine-policy-tests.el -f ert-run-tests-batch-and-exit 2>&1 | tee "$test_root/logs/machine-policy.log"
 emacs -Q --batch -l tests/secrets-integration.el -f ert-run-tests-batch-and-exit 2>&1 | tee "$test_root/logs/secrets.log"

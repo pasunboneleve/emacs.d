@@ -108,6 +108,7 @@
     (elpaca-generate-autoloads "elpaca" repo)
     (load "./elpaca-autoloads")))
 (be/git-setup)
+(be/use-bundled-eglot)
 ;; Package editing rarely needs complete repository histories.
 (setq elpaca-order-defaults (plist-put elpaca-order-defaults :depth 1))
 (advice-add 'elpaca--make-process :around #'be/with-build-limits)
@@ -165,27 +166,19 @@ queue after all declarations have been read."
 (elpaca-wait)
 (be/system-setup)
 
-;; Upgrade separately distributed built-ins before consumers can load them.
-;; Emacs itself remains a strict dependency: compat cannot emulate a newer C core.
+
+;; Upgrade only independent compatibility helpers; Eglot stays with Emacs.
 (setq elpaca-ignored-dependencies
-      (seq-difference elpaca-ignored-dependencies
-                      '(compat transient seq map project xref eldoc eglot flymake jsonrpc
-                        external-completion refactor track-changes)))
-;; These standalone GNU releases have no usable recipe in Elpaca's menu.
-;; Their release archives avoid cloning all of Emacs for two small libraries.
-(elpaca (external-completion :inherit nil :type tar
-                             :url "https://elpa.gnu.org/packages/external-completion.tar"))
-(elpaca (refactor :inherit nil :type tar
-                  :url "https://elpa.gnu.org/packages/refactor.tar"))
-(dolist (package '(compat transient seq project xref eldoc eglot flymake jsonrpc))
+      (seq-difference elpaca-ignored-dependencies '(compat transient seq map)))
+(dolist (package '(compat transient seq))
   (eval `(elpaca ,package)))
 (when (< emacs-major-version 30)
   (elpaca which-key))
 (elpaca-wait)
-;; Early bootstrap may have loaded bundled libraries before their upgrades.
-(dolist (library '(seq map eldoc project xref flymake jsonrpc))
+(dolist (library '(seq map))
   (when (featurep library)
     (load (locate-library (symbol-name library)) nil 'nomessage)))
+(be/assert-bundled-eglot)
 
 (use-package delight
   :demand t

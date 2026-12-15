@@ -23,3 +23,5 @@ custom-local.el.gpg
 !tests/*.sh
 !CHANGELOG.md
 !VERSION
+
+!tests/*.py
