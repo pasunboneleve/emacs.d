@@ -17,6 +17,10 @@ matching real startup so duplicate Elpaca orders cannot hide behind batch mode.
 Separate child-process tests check lexical region defaults, explicit dynamic-binding
 overrides, and that installer bootstrap does not load network libraries early.
 
+A separate compiler check verifies lazy function declarations in `be-system.el`
+and treats unresolved functions and incorrect call arguments as errors without
+loading the deferred installer, grammar or use-package modules.
+
 The shared runner checks Lisp syntax, portability ERT tests, real GPG key
 creation and reuse, package bootstrap, first-use file modes and tree-sitter
 grammars, and ordinary startup with native compilation enabled where
