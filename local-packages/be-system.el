@@ -6,6 +6,12 @@
 (require 'subr-x)
 (require 'be-toolchains)
 
+(declare-function be/queue-tool "be-install" (name installer callback))
+(declare-function be/grammar-ready-p "be-assets" (language))
+(declare-function be/ensure-grammar "be-assets" (language))
+(declare-function use-package-concat "use-package-core" (&rest args))
+(declare-function use-package-process-keywords "use-package-core" (name rest &optional state))
+
 (defun be/tool-paths ()
   "Expose user-local tools while preserving project executables' precedence."
   (let ((directories '("~/.local/bin" "~/.cargo/bin" "~/.ghcup/bin" "~/.cabal/bin" "~/go/bin")))
