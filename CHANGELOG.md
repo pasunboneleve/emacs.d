@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- Disable Homebrew's default confirmation prompt for native tool installs
+  started by Emacs, including background GnuPG installation.
 - Resolve MELPA recipes through their GitHub repository without requesting
   optional archive metadata from `melpa.org`, allowing package installation
   where that host is blocked. Keep normal certificate verification enabled.
@@ -13,7 +15,14 @@
 - Load a machine policy before provisioning so managed workstations can disable
   automatic executable installation and personal encrypted startup configuration.
 
+### Changed
+
+- Use bundled Eglot and its supporting Emacs libraries. Validate consumer
+  dependency versions and detect shadowing; use Consult-Eglot 0.4 on Emacs 29.
+
 ### Removed
+
+- Remove the optional `corfu-terminal` overlay and its Codeberg download.
 
 - Remove AI integrations, command bindings, prompt downloads, and the Aider
   installer. Remove the unused encrypted communication module and its startup
