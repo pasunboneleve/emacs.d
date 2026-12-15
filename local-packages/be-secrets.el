@@ -29,7 +29,7 @@ they are local storage keys, never exported or used as an identity."
              (lambda ()
                (when (be/setup-encryption)
                  (dolist (file '("custom.el.gpg" "custom-local.el.gpg"
-                                 "mixins/communication.el.gpg" "mixins/safe.el.gpg"))
+                                 "mixins/safe.el.gpg"))
                    (be/load-optional-user-file (expand-file-name file user-emacs-directory))))))
         (let ((key (be/encryption-key)))
           (unless key

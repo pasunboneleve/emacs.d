@@ -18,14 +18,11 @@ Common Lisp and SBCL are installed only when Common Lisp is used.
 Additional entry points are available through `M-x`:
 
 - `be/sly`: Common Lisp REPL.
-- `be/agent-shell`, `be/codex`, `be/aider`, `be/gptel`: AI tools.
-- `be/music`: media playback.
 - `be/github`: GitHub client, installing its CLI before loading the client.
 - `be/org-agenda`, `be/org-capture`: Org commands before opening an Org file.
 - `be/apheleia-mode` (`C-c t a`): the existing formatting command, loaded on demand.
 
-The existing AI keybindings also activate their module on first use. PDF and
-EPUB viewers activate when opening the corresponding file. Org extensions
+PDF and EPUB viewers activate when opening the corresponding file. Org extensions
 activate when entering Org mode. Opening an Emacs Lisp file activates Parinfer
 without installing Common Lisp tools.
 
@@ -106,7 +103,29 @@ The fallback also overrides broad Git `insteadOf` rules within package
 subprocesses, so a global SSH preference cannot defeat HTTPS fallback.
 Git's `core.sshCommand` and `GIT_SSH_COMMAND` remain supported.
 
+## Machine provisioning policy
+
+Startup loads `~/.config/emacs-machine.el` before executable provisioning,
+using the same fixed location as the dotfile deployment. For a managed
+workstation, this plain local file can contain:
+
+```elisp
+(setq be/allow-tool-installation nil
+      be/allow-private-config nil)
+```
+
+The first setting prevents automatic executable installation, including Haskell
+toolchains. Already installed tools remain usable. The second skips personal
+encrypted startup files and automatic GPG key setup. Editor package installation
+remains enabled; this policy does not sandbox packages or remove installed tools.
+Changing this file takes effect in a fresh Emacs session.
+
 ## Local keys and encrypted configuration
+
+AI integrations, their command bindings and CLI installer, and the encrypted
+communication module and music playback configuration have been removed.
+Existing installed AI packages and
+CLIs are not automatically uninstalled. Remove them separately if required.
 
 Startup reuses an available secret encryption key. If none exists, it installs
 GnuPG when needed and creates an encryption-capable local storage key. Generated
@@ -115,8 +134,8 @@ or configured as signing identities. Use GnuPG to add passphrase protection if
 that suits the machine's security requirements.
 
 `custom-local.el.gpg` is machine-local, encrypted, and ignored by Git.
-The legacy `custom.el.gpg`, `mixins/communication.el.gpg`, and `mixins/safe.el.gpg`
-are loaded only when a matching secret recipient key exists. A new local key
+The legacy `custom.el.gpg` and `mixins/safe.el.gpg` are loaded only when a matching
+secret recipient key exists. A new local key
 cannot decrypt files encrypted to your personal key. Those files remain on disk
 and produce a warning instead of blocking startup; importing their original key
 restores access. Batch key generation cannot recover unavailable secrets.
@@ -169,8 +188,9 @@ copy containing `init.el`, `early-init.el`, `mixins/`, `local-packages/`, and
 `tests/`, with a disposable GnuPG home:
 
 ```sh
-EMACS_TEST_DIRECTORY="$test_directory" GNUPGHOME="$test_keyring" NATIVE_DISABLED=1 \
-  emacs -Q --batch -l "$test_directory/tests/bootstrap-smoke.el"
+EMACS_TEST_DIRECTORY="$test_directory" GNUPGHOME="$test_keyring" \
+  NATIVE_DISABLED=1 emacs -Q --batch \
+  -l "$test_directory/tests/bootstrap-smoke.el"
 ```
 
 Both directories must exist; give the keyring directory mode 0700. Repeat the
