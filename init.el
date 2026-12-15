@@ -50,6 +50,10 @@
 (setq load-prefer-newer t)
 (add-to-list 'load-path (expand-file-name "local-packages" user-emacs-directory))
 (require 'be-git)
+;; Machine policy is plain local configuration, available before provisioning.
+(load (expand-file-name "~/.config/emacs-machine.el") t t)
+(defvar be/allow-private-config t
+  "Whether startup may load personal encrypted files and set up their key.")
 (require 'be-system)
 (require 'be-lazy)
 (require 'be-assets)
@@ -369,9 +373,10 @@ queue after all declarations have been read."
 ;; Local Custom remains encrypted and is never tracked.
 (setq custom-file (expand-file-name "custom-local.el.gpg" user-emacs-directory)
       custom-safe-themes t)
-(be/setup-encryption)
-(be/load-optional-user-file (expand-file-name "custom.el.gpg" user-emacs-directory))
-(be/load-optional-user-file custom-file)
+(when be/allow-private-config
+  (be/setup-encryption)
+  (be/load-optional-user-file (expand-file-name "custom.el.gpg" user-emacs-directory))
+  (be/load-optional-user-file custom-file))
 
 ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 ;;;
@@ -723,46 +728,6 @@ queue after all declarations have been read."
 ;; Minibuffer & popups
 (load-file (concat user-emacs-directory "mixins/minibuffers.el"))
 
-;; Artificial Intelligence
-(be/lazy-command be/agent-shell "mixins/ai.el" agent-shell)
-(be/lazy-command be/agent-shell-sidebar "mixins/ai.el" agent-shell-sidebar-toggle)
-(be/lazy-command be/agent-region "mixins/ai.el" agent-shell-send-region)
-(be/lazy-command be/agent-file "mixins/ai.el" agent-shell-send-file)
-(be/lazy-command be/agent-other-file "mixins/ai.el" agent-shell-send-other-file)
-(be/lazy-command be/agent-current-file "mixins/ai.el" agent-shell-send-current-file)
-(be/lazy-command be/codex "mixins/ai.el" codex-ide-menu)
-(be/lazy-command be/aider-open "mixins/ai.el" aidermacs-transient-menu)
-(defun be/aider ()
-  "Prepare Aider and Vterm in the background, then open the AI menu."
-  (interactive)
-  (let* ((buffer (current-buffer)) (tick (buffer-chars-modified-tick))
-         (open (lambda ()
-                 (when (buffer-live-p buffer)
-                   (with-current-buffer buffer
-                     (if (= tick (buffer-chars-modified-tick))
-                         (be/aider-open)
-                       (message "Aider is ready; invoke be/aider again in the updated buffer"))))))
-         (ready (lambda () (when (be/ensure-tool "vterm-module" nil open) (funcall open)))))
-    ;; Queue only the backend package first; loading the AI module earlier can
-    ;; require Vterm and compile its module before the prerequisites are ready.
-    (eval `(elpaca vterm (funcall ',ready)))
-    (elpaca-process-queues)))
-(be/command-tools 'be/aider '("aider" "cmake" "libtool" "cc" "make"))
-(global-set-key (kbd "C-c a") #'be/aider)
-(be/lazy-command be/gptel "mixins/ai.el" gptel)
-(global-set-key (kbd "C-c C-;") #'be/codex)
-(global-set-key (kbd "C-c M-a a") #'be/agent-shell-sidebar)
-(global-set-key (kbd "C-c M-a r") #'be/agent-region)
-(global-set-key (kbd "C-c M-a f") #'be/agent-file)
-(global-set-key (kbd "C-c M-a o") #'be/agent-other-file)
-(global-set-key (kbd "C-c M-a c") #'be/agent-current-file)
-
-;; Entertainment
-(be/lazy-command be/music "mixins/entertainment.el" emms)
-
-;; Email and internet messaging
-(be/load-optional-user-file (concat user-emacs-directory "mixins/communication.el.gpg"))
-
 ;; Orgmode
 (add-hook 'org-mode-hook (lambda () (be/load-module "mixins/org-config.el")))
 (be/lazy-command be/org-agenda "mixins/org-config.el" org-agenda)
@@ -772,7 +737,8 @@ queue after all declarations have been read."
 (load (concat user-emacs-directory "mixins/tramp-config.el"))
 
 ;; Safe
-(be/load-optional-user-file (concat user-emacs-directory "mixins/safe.el.gpg"))
+(when be/allow-private-config
+  (be/load-optional-user-file (concat user-emacs-directory "mixins/safe.el.gpg")))
 
 (provide 'init)
 ;;; init.el ends here

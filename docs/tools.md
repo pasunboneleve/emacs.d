@@ -6,6 +6,10 @@ and `*Messages*`, and keeps output in `*Emacs dependency installation*`.
 Downloads and builds run outside the editor process. Native packages use
 TRAMP's sudo prompt when required; authentication itself can still need input.
 
+Managed machines can disable executable provisioning through the
+[machine policy](setup.md#machine-provisioning-policy). That policy preserves
+already installed tools and does not disable editor package installation.
+
 Eglot starts after the language server becomes ready. A tree-sitter buffer
 temporarily uses its fallback mode and switches when the grammar is ready.
 Pending work is not recorded as a failed grammar. Explicit commands wait for
@@ -41,7 +45,6 @@ installation and reports a failing exit status when it cannot complete.
 | Racket, Graphviz | `racket`, `dot` | Native package manager |
 | Dhall | `dhall` | Official release binary; Cabal build on Linux ARM64 |
 | Go, Rust, Terraform | gopls, rust-analyzer, terraform-ls | Native packages, rustup, Go |
-| Aider | `aider`, Vterm native backend | uv tool with Python 3.12; backend compiled in the worker before loading the AI module |
 
 Only tools required by the active feature are requested. For example, Mermaid
 preview does not install on opening ordinary Markdown, and opening Emacs Lisp
