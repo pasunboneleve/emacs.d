@@ -48,6 +48,13 @@ New package clones use depth 1 by default; a recipe can request full history
 explicitly when it needs it.
 
 [Elpaca](https://github.com/progfolio/elpaca) remains the package manager.
+
+MELPA recipes are read from the GitHub recipe repository and packages are cloned
+from the upstream locations in those recipes. Recipe indexing and refresh do
+not contact `melpa.org`; the package list omits its optional descriptions and
+archive dates. HTTPS certificate verification stays enabled. GNU and NonGNU
+archive sources retain their existing HTTPS endpoints.
+
 Separately released bundled libraries are upgraded before their consumers
 load. `local-packages/be-packages.el` contains compatibility exceptions and
 uses standalone [ELPA mirrors](https://github.com/emacs-straight) for core
@@ -79,7 +86,8 @@ deferred during that prerequisite phase. Emacs can already have
 `seq` and `eldoc` loaded before user initialization; their compatibility
 upgrades remain necessary on older supported versions.
 
-Use `M-x elpaca-update-all` for package updates. For failed packages, inspect
+Use `M-x elpaca-update-menus` to refresh recipe indexes and
+`M-x elpaca-update-all` for package updates. For failed packages, inspect
 `M-x elpaca-log`, fix the reported cause, and use `M-x elpaca-rebuild`. Then
 revisit the file or invoke its first-use command. Installed packages from older
 configurations are left on disk; unused language declarations no longer queue
