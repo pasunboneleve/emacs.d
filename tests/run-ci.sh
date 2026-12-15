@@ -29,5 +29,9 @@ emacs -Q --batch -l tests/secrets-integration.el -f ert-run-tests-batch-and-exit
 # Exercise HTTPS fallback despite a pre-existing SSH rewrite and no private keys.
 git config --global url.git@github.com:.insteadOf https://github.com/
 emacs -Q --batch -l tests/first-use-smoke.el 2>&1 | tee "$test_root/logs/first-use.log"
+GIT_CONFIG_GLOBAL=/dev/null emacs -Q --batch \
+  -L "$EMACS_TEST_DIRECTORY/elpaca/sources/elpaca" \
+  -l tests/package-menu-tests.el -f ert-run-tests-batch-and-exit \
+  2>&1 | tee "$test_root/logs/package-menu.log"
 NATIVE_DISABLED=0 emacs -Q --batch -l tests/bootstrap-smoke.el 2>&1 | tee "$test_root/logs/ordinary-startup.log"
 emacs -Q --batch -l tests/tools-smoke.el 2>&1 | tee "$test_root/logs/tools.log"

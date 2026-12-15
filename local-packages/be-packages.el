@@ -1,7 +1,12 @@
-;;; be-packages.el --- Package compatibility exceptions -*- lexical-binding: t; -*-
+;;; be-packages.el --- Package sources and compatibility -*- lexical-binding: t; -*-
 ;;; Commentary:
-;; Keep the short list of upstream releases that dropped supported Emacs here.
+;; Keep source policy and supported-Emacs release exceptions together.
 ;;; Code:
+
+(with-eval-after-load 'elpaca-menu-melpa
+  ;; GitHub supplies recipes; archive metadata only adds descriptions and dates.
+  (advice-add 'elpaca-menu-melpa--metadata :override #'ignore))
+
 (defun be/package-compatibility (recipe)
   "Return Emacs-version-specific overrides for Elpaca RECIPE."
   (let* ((package (format "%s" (plist-get recipe :package)))
