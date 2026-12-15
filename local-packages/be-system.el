@@ -67,8 +67,6 @@
      (list "rustup" "component" "add" name))
     ("goimports"
      '("go" "install" "golang.org/x/tools/cmd/goimports@latest"))
-    ("aider"
-     '("uv" "tool" "install" "--force" "--python" "python3.12" "--with" "pip" "aider-chat@latest"))
     (_ nil)))
 
 (defun be/system-manager ()
@@ -187,7 +185,7 @@ and validation run synchronously so their exit status reports failures."
     ("ghcup" "curl" "@ghcup") ("ghc" "ghcup") ("cabal" "ghcup")
     ("stack" "ghcup") ("haskell-language-server-wrapper" "ghcup" "ghc")
     ("ruff" "uv") ("isort" "uv") ("black" "uv") ("sqlfluff" "uv")
-    ("cmake-format" "uv") ("pyright-langserver" "tar") ("aider" "uv")
+    ("cmake-format" "uv") ("pyright-langserver" "tar")
     ("node" "tar") ("vterm-module" "cmake" "libtool" "cc" "make")
     ("typescript-language-server" "tar") ("yaml-language-server" "tar")
     ("elm-language-server" "tar") ("elm" "tar")
