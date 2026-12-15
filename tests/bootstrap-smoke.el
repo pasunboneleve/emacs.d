@@ -72,7 +72,14 @@
   (when (elpaca-get package) (error "Removed package was queued: %s" package)))
 (unless (be/encryption-key) (error "No encryption key available after bootstrap"))
 (require 'which-key)
-(require 'eglot)
+(be/assert-bundled-eglot)
+(dolist (library be/bundled-eglot-libraries)
+  (when (elpaca-get library)
+    (error "Bundled library queued externally: %s" library)))
+;; Load the configured startup integrations, not only their autoloads.
+(dolist (feature '(consult-eglot eldoc-box))
+  (require feature))
+
 (when (featurep 'lsp-mode) (error "lsp-mode was loaded"))
 (unless be/batch-bootstrap
   (unless (bound-and-true-p compile-angel-on-load-mode)

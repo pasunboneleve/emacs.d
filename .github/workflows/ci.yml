@@ -25,10 +25,10 @@ jobs:
         include:
           - distribution: Ubuntu 24.04 (Emacs 29)
             image: ubuntu:24.04
-            install: apt-get update && apt-get install -y emacs-nox git ca-certificates gnupg build-essential curl
+            install: apt-get update && apt-get install -y emacs-nox python3 git ca-certificates gnupg build-essential curl
           - distribution: Fedora 45 (stock Emacs)
             image: fedora:45
-            install: dnf install -y emacs-nox git ca-certificates gnupg2 gcc gcc-c++ make curl-minimal
+            install: dnf install -y emacs-nox python3 git ca-certificates gnupg2 gcc gcc-c++ make curl-minimal
     container:
       image: ${{ matrix.image }}
     steps:

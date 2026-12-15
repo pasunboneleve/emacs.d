@@ -7,6 +7,11 @@
 - Load a machine policy before provisioning so managed workstations can disable
   automatic executable installation and personal encrypted startup configuration.
 
+### Changed
+
+- Use bundled Eglot and its supporting Emacs libraries. Validate consumer
+  dependency versions and detect shadowing; use Consult-Eglot 0.4 on Emacs 29.
+
 ### Removed
 
 - Remove the optional `corfu-terminal` overlay and its Codeberg download.
