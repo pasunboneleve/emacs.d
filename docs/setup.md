@@ -85,6 +85,11 @@ revisit the file or invoke its first-use command. Installed packages from older
 configurations are left on disk; unused language declarations no longer queue
 them on startup.
 
+## Completion
+
+Corfu provides graphical completion popups, with Cape supplying additional
+completion sources. Native terminal popups require Emacs 31 or newer.
+
 ## Git transport
 
 Public package and grammar downloads on GitHub, GitLab, Codeberg, and SourceHut

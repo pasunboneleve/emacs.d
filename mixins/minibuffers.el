@@ -103,12 +103,6 @@
   (savehist-mode 1)
   (add-to-list 'savehist-additional-variables 'corfu-history))
 
-;; Make corfu popup come up in terminal overlay
-(use-package corfu-terminal
-  :if (and (< emacs-major-version 31) (not (display-graphic-p)))
-  :config
-  (corfu-terminal-mode))
-
 ;; Pretty icons for corfu
 (use-package kind-icon
   :if (display-graphic-p)
