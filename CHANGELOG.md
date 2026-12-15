@@ -4,6 +4,8 @@
 
 ### Fixed
 
+- Declare lazy installer, grammar and use-package function dependencies so
+  compiling `be-system.el` does not emit unknown-function warnings.
 - Disable Homebrew's default confirmation prompt for native tool installs
   started by Emacs, including background GnuPG installation.
 - Resolve MELPA recipes through their GitHub repository without requesting
