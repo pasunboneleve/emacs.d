@@ -175,9 +175,8 @@ grammar is unavailable, the entry point uses its ordinary editing mode.
 Grammar libraries live in directories named for the Emacs major version and
 grammar release, so an older cached parser does not mask an updated source.
 JavaScript and TypeScript use newer ABI 14 grammar releases on Emacs 30+ to
-match those versions' native font-lock rules. Combobulate provides structural
-editing while native modes provide highlighting; the fork's incompatible
-extra highlight queries are disabled.
+match those versions' native font-lock rules. Native modes provide syntax
+highlighting.
 A failed grammar build is not repeatedly retried during the same session;
 after fixing the cause, clear `be/grammar-failures` or restart Emacs.
 

@@ -24,8 +24,8 @@
 
 ### Removed
 
+- Remove unused Combobulate integration, including its Hoon setup hooks.
 - Remove the optional `corfu-terminal` overlay and its Codeberg download.
-
 - Remove AI integrations, command bindings, prompt downloads, and the Aider
   installer. Remove the unused encrypted communication module and its startup
   and retry loads, and remove music playback configuration. Existing installed
