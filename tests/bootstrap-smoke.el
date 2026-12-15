@@ -77,7 +77,7 @@
   (when (elpaca-get package) (error "Unused language installed at startup: %s" package)))
 (dolist (command '(be/aider be/codex be/gptel be/agent-shell be/music))
   (when (fboundp command) (error "Removed entry point remains available: %s" command)))
-(dolist (package '(aidermacs codex-ide gptel agent-shell emms))
+(dolist (package '(aidermacs codex-ide gptel agent-shell emms combobulate))
   (when (elpaca-get package) (error "Removed package was queued: %s" package)))
 (unless (be/encryption-key) (error "No encryption key available after bootstrap"))
 (require 'which-key)

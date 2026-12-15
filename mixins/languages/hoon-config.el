@@ -27,15 +27,11 @@
 ;;                          nil 'local)))
 
 (use-package hoon-ts-mode
-  :after combobulate
   :ensure (hoon-ts-mode
            :host github
            :repo "urbit-pilled/hoon-ts-mode")
   :custom
-  (treesit-font-lock-level 4)
-  :init
-  (add-to-list 'combobulate-setup-functions-alist
-               '(hoon . combobulate-hoon-setup)))
+  (treesit-font-lock-level 4))
 
 (provide 'hoon-config)
 ;;; hoon-config.el ends here
