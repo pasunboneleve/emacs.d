@@ -3,6 +3,13 @@
 ;; EMACS_TEST_DIRECTORY must name an isolated copy of the tracked configuration.
 ;;; Code:
 (require 'cl-lib)
+(defvar be/smoke-blocked-package-requests nil)
+(defun be/smoke-reject-melpa-host (url &rest _)
+  "Fail if package resolution requests blocked MELPA archive URL."
+  (when (string-match-p "\\`https?://\\(?:stable\\.\\)?melpa\\.org\\(?:[/:]\\|\\'\\)" url)
+    (push url be/smoke-blocked-package-requests)
+    (error "MELPA archive access is blocked in this test: %s" url)))
+(advice-add 'url-retrieve-synchronously :before #'be/smoke-reject-melpa-host)
 (setq user-emacs-directory (file-name-as-directory (or (getenv "EMACS_TEST_DIRECTORY")
                                                        (error "Set EMACS_TEST_DIRECTORY"))))
 (setq use-package-expand-minimally t)
@@ -55,6 +62,8 @@
 (setq inhibit-message nil inhibit-redisplay nil)
 (when be/smoke-config-errors
   (error "Package configuration failed: %S" be/smoke-config-errors))
+(when be/smoke-blocked-package-requests
+  (error "Package resolution contacted MELPA: %S" be/smoke-blocked-package-requests))
 (when (and be/smoke-premature-map (not be/smoke-map-preloaded))
   (error "Bootstrap loaded map before its managed activation"))
 (when be/smoke-redundant-manager
