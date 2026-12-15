@@ -21,7 +21,7 @@
   (cl-letf (((symbol-function 'user-uid) (lambda () 1000)))
     (dolist (case '((apt "sudo" "apt-get" "install" "-y" "build-essential")
                     (dnf "sudo" "dnf" "install" "-y" "gcc")
-                    (brew "brew" "install" "llvm")))
+                    (brew "env" "HOMEBREW_NO_ASK=1" "brew" "install" "llvm")))
       (let ((manager (car case)))
         (cl-letf (((symbol-function 'be/system-manager) (lambda () manager)))
           (should (equal (be/system-install-command "cc") (cdr case))))))))

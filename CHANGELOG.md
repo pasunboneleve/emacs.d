@@ -7,6 +7,11 @@
 - Load a machine policy before provisioning so managed workstations can disable
   automatic executable installation and personal encrypted startup configuration.
 
+### Fixed
+
+- Disable Homebrew's default confirmation prompt for native tool installs
+  started by Emacs, including background GnuPG installation.
+
 ### Changed
 
 - Use bundled Eglot and its supporting Emacs libraries. Validate consumer
