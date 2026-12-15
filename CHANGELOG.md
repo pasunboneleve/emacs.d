@@ -2,6 +2,18 @@
 
 ## [Unreleased]
 
+### Added
+
+- Load a machine policy before provisioning so managed workstations can disable
+  automatic executable installation and personal encrypted startup configuration.
+
+### Removed
+
+- Remove AI integrations, command bindings, prompt downloads, and the Aider
+  installer. Remove the unused encrypted communication module and its startup
+  and retry loads, and remove music playback configuration. Existing installed
+  packages and CLIs are left untouched.
+
 ## [1.0.2] - 2026-11-27
 
 ### Fixed
@@ -36,7 +48,6 @@
   resource limits. Preserve project-local formatters and project SDK choices.
 - Exercise real CLI installation, language-server initialization, and Mermaid
   SVG rendering in cross-platform CI.
-
 - Require Emacs 29 or newer. Install optional language, AI, document, and
   entertainment packages when first used; keep everyday UI available at startup.
 - Use Eglot for language-server support, including Java and Rust. Remove the
