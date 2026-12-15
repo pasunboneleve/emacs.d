@@ -122,11 +122,6 @@ Changing this file takes effect in a fresh Emacs session.
 
 ## Local keys and encrypted configuration
 
-AI integrations, their command bindings and CLI installer, and the encrypted
-communication module and music playback configuration have been removed.
-Existing installed AI packages and
-CLIs are not automatically uninstalled. Remove them separately if required.
-
 Startup reuses an available secret encryption key. If none exists, it installs
 GnuPG when needed and creates an encryption-capable local storage key. Generated
 keys have no passphrase and rely on OS account protection. They are not exported
