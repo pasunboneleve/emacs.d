@@ -9,7 +9,6 @@
 !local-packages/
 !local-packages/**/*.el
 **/#*#
-!**/*.gpg
 custom-local.el.gpg
 !.kata.toml
 !tests/
@@ -25,3 +24,6 @@ custom-local.el.gpg
 !VERSION
 
 !tests/*.py
+
+# Private encrypted settings are maintained locally.
+*.gpg

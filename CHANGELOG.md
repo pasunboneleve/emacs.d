@@ -24,6 +24,7 @@
 
 ### Removed
 
+- Keep encrypted private settings outside version control.
 - Remove unused Combobulate integration, including its Hoon setup hooks.
 - Remove the optional `corfu-terminal` overlay and its Codeberg download.
 - Remove AI integrations, command bindings, prompt downloads, and the Aider

@@ -3,6 +3,10 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 source_directory=$PWD
+if [[ -n "$(git ls-files -- '*.gpg')" ]]; then
+  echo "Private encrypted configuration must not be tracked." >&2
+  exit 1
+fi
 test_root=${CI_TEST_ROOT:-$(mktemp -d)}
 mkdir -p "$test_root/config" "$test_root/home" "$test_root/logs"
 export HOME="$test_root/home"

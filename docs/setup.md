@@ -155,9 +155,9 @@ keys have no passphrase and rely on OS account protection. They are not exported
 or configured as signing identities. Use GnuPG to add passphrase protection if
 that suits the machine's security requirements.
 
-`custom-local.el.gpg` is machine-local, encrypted, and ignored by Git.
-The legacy `custom.el.gpg` and `mixins/safe.el.gpg` are loaded only when a matching
-secret recipient key exists. A new local key
+`custom-local.el.gpg`, `custom.el.gpg` and `mixins/safe.el.gpg` are machine-local,
+encrypted, and ignored by Git. They load only when a matching secret recipient
+key exists. A new local key
 cannot decrypt files encrypted to your personal key. Those files remain on disk
 and produce a warning instead of blocking startup; importing their original key
 restores access. Batch key generation cannot recover unavailable secrets.
