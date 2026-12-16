@@ -21,6 +21,9 @@ A separate compiler check verifies lazy function declarations in `be-system.el`
 and treats unresolved functions and incorrect call arguments as errors without
 loading the deferred installer, grammar or use-package modules.
 
+The runner rejects tracked encrypted settings and stops if their Git listing
+fails. A negative subprocess check verifies this failure path.
+
 The shared runner checks Lisp syntax, portability ERT tests, real GPG key
 creation and reuse, package bootstrap, first-use file modes and tree-sitter
 grammars, and ordinary startup with native compilation enabled where

@@ -3,10 +3,12 @@ set -euo pipefail
 
 cd "$(dirname "$0")/.."
 source_directory=$PWD
-if [[ -n "$(git ls-files -- '*.gpg')" ]]; then
+tracked_private_files=$(git -c safe.directory="$source_directory" ls-files -- '*.gpg')
+if [[ -n "$tracked_private_files" ]]; then
   echo "Private encrypted configuration must not be tracked." >&2
   exit 1
 fi
+bash tests/privacy-guard.sh
 test_root=${CI_TEST_ROOT:-$(mktemp -d)}
 mkdir -p "$test_root/config" "$test_root/home" "$test_root/logs"
 export HOME="$test_root/home"
