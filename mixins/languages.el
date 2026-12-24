@@ -79,7 +79,7 @@
               html-ts-mode html html-mode)
 (be/lazy-mode be/css-mode "\\.css\\'" "mixins/languages/web-config.el"
               css-ts-mode css css-mode)
-(be/lazy-mode be/json-mode "\\.\\(?:json\\|tfstate\\|jshintrc\\)\\'" "mixins/languages/json-config.el"
+(be/lazy-mode be/json-mode "\\.\\(?:jsonl?\\|tfstate\\|jshintrc\\)\\'" "mixins/languages/json-config.el"
               json-ts-mode json js-mode)
 (be/lazy-mode be/csharp-mode "\\.cs\\'" "mixins/languages/csharp-config.el"
               csharp-ts-mode c-sharp csharp-mode)

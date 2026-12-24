@@ -218,6 +218,9 @@ Both directories must exist; give the keyring directory mode 0700. Repeat the
 command to check installed-state startup. Do not point this check at the live
 configuration when testing package installation or key generation.
 
+Files ending in `.json` or `.jsonl` use the lazy JSON entry point, with
+`js-mode` as the fallback when the JSON Tree-sitter grammar is unavailable.
+
 Run `tests/first-use-smoke.el` with the same environment to check real JSON,
 Markdown, Java, JavaScript, TSX, and formatting activation and grammar builds. Language-server
 startup is stubbed in that check so it does not install project SDKs.
